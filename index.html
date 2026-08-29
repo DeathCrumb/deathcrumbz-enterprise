@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>DeathCrumbz Enterprise | Building • Creating • Elevating</title>
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+<!-- SEO / social preview meta tags -->
+<link rel="canonical" href="https://deathcrumbzenterprise.com/">
+<meta name="description" content="DeathCrumbz Enterprise — DeathTech computer repair, DCK Kitchen, DCS Studio, and DCD Deliveries. Serving Spokane, Spokane Valley, Downtown Spokane, and Liberty Lake.">
+<meta property="og:title" content="DeathCrumbz Enterprise | Building • Creating • Elevating">
+<meta property="og:description" content="DeathTech computer repair, DCK Kitchen, DCS Studio, and DCD Deliveries — serving the Spokane area.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deathcrumbzenterprise.com/">
+<meta property="og:site_name" content="DeathCrumbz Enterprise">
+<meta property="og:image" content="https://deathcrumbzenterprise.com/assets/og-image.jpg">
+<meta property="og:image:alt" content="DeathCrumbz Enterprise">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeathCrumbz Enterprise | Building • Creating • Elevating">
+<meta name="twitter:description" content="DeathTech computer repair, DCK Kitchen, DCS Studio, and DCD Deliveries — serving the Spokane area.">
+<meta name="twitter:image" content="https://deathcrumbzenterprise.com/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================================
+   GLOBAL
+================================ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --green: #00ff66;
+    --green-dark: #00a83f;
+    --blue: #008cff;
+    --blue-dark: #004d99;
+    --black: #000;
+    --dark: #050509;
+    --text: #ddd;
+}
+
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Outfit", Arial, Helvetica, sans-serif;
+    color: white;
+    color-scheme: dark;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(0,140,255,.15), transparent 35%),
+        linear-gradient(rgba(0,0,0,.92), rgba(0,0,0,.98)),
+        #000;
+    overflow-x: hidden;
+}
+
+h1, h2, h3,
+.logo,
+.footer-logo,
+.soundcloud-title,
+.div-sub,
+.button,
+nav .links a,
+.pricing-value {
+    font-family: "Rajdhani", Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+h1, h2, h3 { letter-spacing: .02em; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+@keyframes pageIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page.active { animation: pageIn .4s ease; }
+}
+
+
+/* SKIP LINK */
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -56px;
+    z-index: 2000;
+    background: var(--green);
+    color: #000;
+    padding: 10px 18px;
+    font-family: "Rajdhani", Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 0 18px rgba(0,255,102,.45);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 0;
+}
+
+
+/* FOCUS */
+
+:focus { outline: none; }
+
+:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+    box-shadow: 0 0 12px rgba(0,255,102,.55);
+}
+
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    padding: 15px 6%;
+    background: rgba(0,0,0,.95);
+    border-bottom: 1px solid rgba(0,255,102,.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 25px rgba(0,0,0,.8);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 0 0 10px var(--green);
+    cursor: pointer;
+    background: none;
+    border: none;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.logo-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.logo img {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%;
+    border: 1px solid var(--green);
+    box-shadow: 0 0 15px rgba(0,255,102,.5);
+}
+
+nav .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+nav .links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+nav .links a:hover, nav .links a.active {
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green);
+}
+
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid rgba(0,255,102,.45);
+    border-radius: 10px;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(0,255,102,.18);
+}
+
+.nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+nav.menu-open .nav-toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+nav.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+nav.menu-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(0,255,102,.08), transparent 50%);
+    pointer-events: none;
+}
+
+.hero-container { width: 100%; max-width: 1250px; position: relative; z-index: 2; }
+
+.hero-logo {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    display: block;
+    margin: auto;
+    border-radius: 20px;
+    filter: drop-shadow(0 0 20px rgba(0,255,102,.25)) drop-shadow(0 0 35px rgba(0,140,255,.15));
+    transition: .5s;
+}
+
+.hero-logo.small { max-width: 320px; border-radius: 16px; }
+
+.hero-logo:hover {
+    transform: scale(1.01);
+    filter: drop-shadow(0 0 30px rgba(0,255,102,.4)) drop-shadow(0 0 45px rgba(0,140,255,.3));
+}
+
+.hero-text { margin-top: 25px; }
+
+.hero-text h1 {
+    font-size: clamp(34px, 6vw, 66px);
+    color: var(--green);
+    text-shadow: 0 0 15px var(--green), 0 0 35px rgba(0,255,102,.35);
+}
+
+.hero.blue-accent .hero-text h1 {
+    color: var(--blue);
+    text-shadow: 0 0 15px var(--blue), 0 0 35px rgba(0,140,255,.35);
+}
+
+.hero-text p { margin-top: 15px; font-size: 20px; color: #ddd; }
+
+.hero-text .est {
+    margin-top: 12px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #8fe6b0;
+    text-transform: uppercase;
+    font-family: "Rajdhani", Arial, Helvetica, sans-serif;
+    font-weight: 600;
+}
+
+
+/* BUTTON */
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 40px;
+    background: linear-gradient(90deg, var(--green), #7cffb1);
+    color: black;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: .3s;
+    box-shadow: 0 0 20px rgba(0,255,102,.25);
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.button:hover { background: white; transform: scale(1.08); box-shadow: 0 0 30px rgba(255,255,255,.4); }
+
+.button.blue { background: linear-gradient(90deg, var(--blue), #7cc4ff); box-shadow: 0 0 20px rgba(0,140,255,.3); }
+.button.blue:hover { box-shadow: 0 0 30px rgba(0,140,255,.5); }
+
+
+/* CONTAINER / CARDS */
+
+.container { width: 90%; max-width: 1100px; margin: auto; }
+
+.card {
+    background: rgba(5,5,10,.82);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 40px 0;
+    border: 1px solid rgba(0,255,102,.25);
+    box-shadow: 0 0 25px rgba(0,255,102,.12);
+    transition: .3s;
+}
+
+.card:hover { border-color: rgba(0,255,102,.55); box-shadow: 0 0 35px rgba(0,255,102,.2); }
+
+.card.blue-accent { border-color: rgba(0,140,255,.3); box-shadow: 0 0 25px rgba(0,140,255,.12); }
+.card.blue-accent:hover { border-color: rgba(0,140,255,.6); box-shadow: 0 0 35px rgba(0,140,255,.2); }
+
+.card h2 { color: var(--green); margin-bottom: 20px; font-size: 33px; text-shadow: 0 0 10px rgba(0,255,102,.4); }
+.card.blue-accent h2 { color: var(--blue); text-shadow: 0 0 10px rgba(0,140,255,.4); }
+.card p { line-height: 1.8; font-size: 18px; color: var(--text); margin-bottom: 14px; }
+
+
+/* DIVISIONS OVERVIEW */
+
+.divisions { width: 90%; max-width: 1200px; margin: 90px auto 60px; text-align: center; }
+.divisions h2 { color: var(--green); font-size: 42px; text-shadow: 0 0 15px rgba(0,255,102,.4); }
+.divisions > p { color: #ccc; margin: 20px auto 40px; max-width: 800px; line-height: 1.7; }
+
+.division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+
+.division-card {
+    background: rgba(5,5,10,.85);
+    border: 1px solid rgba(0,140,255,.3);
+    border-radius: 20px;
+    padding: 30px 22px 34px;
+    transition: .3s;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+}
+
+.division-card:hover { transform: translateY(-10px); border-color: var(--green); box-shadow: 0 0 30px rgba(0,255,102,.25); }
+
+.division-icon-sm {
+    width: 110px; height: 110px; margin: 0 auto; border-radius: 50%;
+    object-fit: cover; object-position: center 30%;
+    border: 1px solid rgba(0,255,102,.4); box-shadow: 0 0 15px rgba(0,255,102,.25);
+}
+
+.division-card h3 { color: var(--green); margin: 16px 0 8px; font-size: 26px; }
+
+.division-card .div-sub {
+    color: #8fe6b0; font-size: 13px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+}
+
+.division-card p.desc { color: #bbb; line-height: 1.6; font-size: 15px; margin-bottom: 18px; }
+.division-card .explore { color: var(--blue); font-weight: 700; font-size: 14px; }
+
+
+/* SERVICES */
+
+.services { width: 90%; max-width: 1200px; margin: 90px auto; text-align: center; }
+.services h2 { color: var(--green); font-size: 42px; text-shadow: 0 0 15px rgba(0,255,102,.4); }
+.services > p { color: #ccc; margin: 20px auto 40px; max-width: 750px; }
+
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+
+.service-card {
+    background: rgba(5,5,10,.85); border: 1px solid rgba(0,255,102,.3);
+    border-radius: 20px; padding: 30px; transition: .3s;
+}
+
+.service-card:hover { transform: translateY(-10px); border-color: var(--green); box-shadow: 0 0 30px rgba(0,255,102,.5); }
+
+.service-icon { font-size: 50px; }
+.service-card h3 { color: var(--green); margin: 15px 0 10px; font-size: 24px; }
+.service-card p { color: #ccc; line-height: 1.6; }
+
+
+/* SOUNDCLOUD */
+
+.soundcloud-container {
+    width: 90%; max-width: 1100px; margin: 80px auto; padding: 30px;
+    background: rgba(5,5,10,.85); border: 1px solid rgba(0,140,255,.35);
+    border-radius: 20px; box-shadow: 0 0 30px rgba(0,140,255,.12);
+}
+
+.soundcloud-title { text-align: center; color: var(--blue); font-size: 33px; margin-bottom: 25px; text-shadow: 0 0 15px rgba(0,140,255,.5); }
+
+iframe { width: 100%; border-radius: 15px; }
+
+
+/* CONTACT */
+
+.contact {
+    width: 90%; max-width: 1000px; margin: 90px auto; text-align: center; padding: 55px 30px;
+    background: rgba(5,5,10,.85); border: 1px solid rgba(0,255,102,.25); border-radius: 25px;
+}
+
+.contact h2 { color: var(--green); font-size: 38px; margin-bottom: 18px; }
+.contact p { color: #ccc; font-size: 18px; line-height: 1.8; }
+
+
+/* FOOTER */
+
+footer {
+    text-align: center; background: #000; border-top: 1px solid rgba(0,255,102,.2);
+    padding: 45px 20px; margin-top: 50px;
+}
+
+footer .footer-logo { color: var(--green); font-size: 20px; font-weight: 700; text-shadow: 0 0 10px rgba(0,255,102,.4); }
+footer p { color: #aaa; margin-top: 8px; }
+footer .footer-links { margin-top: 18px; }
+
+footer .footer-links a {
+    color: #8fe6b0; text-decoration: none; margin: 0 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+
+footer .footer-links a:hover { color: var(--green); }
+
+
+.contact-details {
+    color: #8fe6b0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-top: 6px;
+}
+
+.contact-methods {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+
+/* SERVICE AREA */
+
+.area-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.area-list li {
+    background: rgba(0,255,102,.08);
+    border: 1px solid rgba(0,255,102,.35);
+    color: #8fe6b0;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 50px;
+}
+
+
+/* PRICING */
+
+.pricing-table {
+    margin-top: 10px;
+}
+
+.pricing-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0,255,102,.15);
+}
+
+.pricing-row:last-child { border-bottom: none; }
+
+.pricing-row .pricing-name {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.pricing-row .pricing-value {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 17px;
+    white-space: nowrap;
+    text-shadow: 0 0 8px rgba(0,255,102,.35);
+}
+
+.pricing-row .pricing-value.contact {
+    color: var(--blue);
+    font-size: 14px;
+    text-shadow: 0 0 8px rgba(0,140,255,.35);
+}
+
+.pricing-row .pricing-name .pricing-badge {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(0,255,102,.1);
+    border: 1px solid rgba(0,255,102,.4);
+    color: #8fe6b0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 50px;
+}
+
+
+/* QUOTE FORM */
+
+.quote-form {
+    margin-top: 10px;
+    display: grid;
+    gap: 18px;
+}
+
+.quote-form label {
+    display: block;
+    color: #8fe6b0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 8px;
+}
+
+.quote-form input,
+.quote-form textarea,
+.quote-form select {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(0,255,102,.3);
+    border-radius: 12px;
+    color: var(--text);
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.quote-form select option {
+    background: #0a0a12;
+    color: #ddd;
+}
+
+.quote-form input:focus,
+.quote-form textarea:focus,
+.quote-form select:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 15px rgba(0,255,102,.25);
+}
+
+.quote-form input:focus-visible,
+.quote-form textarea:focus-visible,
+.quote-form select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+.quote-form textarea { resize: vertical; min-height: 110px; }
+
+.quote-form .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 600px) {
+    .quote-form .form-row-2 { grid-template-columns: 1fr; }
+}
+
+.quote-form .form-note {
+    font-size: 13px;
+    color: #999;
+    margin-top: -6px;
+}
+
+.quote-form button.button {
+    justify-self: start;
+    margin-top: 5px;
+}
+
+
+/* MEET DEATHCRUMB (founder spotlight — styled like .contact) */
+
+.founder-bio {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease;
+    text-align: left;
+}
+
+.founder-bio.open { max-height: 2000px; }
+
+.founder-bio-inner {
+    padding-top: 30px;
+    margin-top: 25px;
+    border-top: 1px solid rgba(0,255,102,.25);
+}
+
+.founder-bio-inner p {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.founder-bio-inner p:last-child { margin-bottom: 0; }
+
+
+/* TABLET wordmark */
+
+@media (max-width: 1100px) {
+    .logo { font-size: 18px; gap: 10px; }
+    nav .links a { margin-left: 16px; font-size: 14px; }
+}
+
+@media (max-width: 900px) {
+    .logo { font-size: 16px; gap: 8px; }
+    nav { padding: 14px 4%; }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 12px 4%;
+        gap: 8px;
+    }
+    .logo { font-size: 16px; max-width: calc(100% - 56px); }
+    .nav-toggle { display: flex; }
+    nav .links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        margin: 4px 0 0;
+        padding: 6px 0 2px;
+        border-top: 1px solid rgba(0,255,102,.25);
+        background: rgba(0,0,0,.55);
+        border-radius: 0 0 12px 12px;
+    }
+    nav.menu-open .links { display: flex; }
+    nav .links a {
+        display: block;
+        margin: 0;
+        padding: 14px 10px;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(0,255,102,.12);
+    }
+    nav .links a:last-child { border-bottom: none; }
+    .hero { min-height: auto; padding: 40px 10px 60px; }
+    .hero-logo { border-radius: 10px; }
+    .hero-text h1 { font-size: 34px; }
+    .hero-text p { font-size: 16px; }
+    .card { padding: 25px; }
+    .card h2 { font-size: 26px; }
+    .services h2, .divisions h2 { font-size: 32px; }
+    .soundcloud-container { padding: 15px; }
+    .contact { padding: 35px 20px; }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- NAVIGATION (shared across all pages) -->
+<nav>
+    <a class="logo" data-nav="home" href="#home">
+        <img src="assets/logo-nav.jpg" alt="DeathCrumbz Enterprise Logo" width="42" height="42">
+        <span class="logo-text">DeathCrumbz Enterprise</span>
+    </a>
+
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="links" id="nav-links">
+        <a data-nav="home" href="#home">Home</a>
+        <a data-nav="dct" href="#dct">DeathTech</a>
+        <a data-nav="dcd" href="#dcd">DCD Deliveries</a>
+        <a data-nav="dck" href="#dck">DCK Kitchen</a>
+        <a data-nav="dcs" href="#dcs">DCS Studio</a>
+        <a data-nav="contact" href="#contact">Contact</a>
+    </div>
+</nav>
+
+
+<!-- ============================================================
+     PAGE: HOME (DeathCrumbz Enterprise)
+============================================================ -->
+<div class="page" id="page-home">
+
+    <main id="main-content" tabindex="-1">
+
+    <section class="hero">
+        <div class="hero-container">
+            <img class="hero-logo" src="assets/hero-home.jpg" alt="DeathCrumbz Enterprise">
+            <div class="hero-text">
+                <h1>DeathCrumbz Enterprise</h1>
+                <p>Automotive • Music &amp; Studio • Technology • Creative Projects</p>
+                <p class="est">Est. 2025</p>
+                <br>
+                <a class="button" href="#divisions">Explore Our Divisions</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="card">
+            <h2>Building. Creating. Elevating.</h2>
+            <p>
+                DeathCrumbz Enterprise is the foundation behind the DeathCrumbz brand —
+                a family of divisions spanning automotive work, music and audio production,
+                technology repair, and creative projects, all united under one shared vision.
+            </p>
+            <p>
+                Each division operates with its own focus and identity, backed by the same
+                standard of craftsmanship and drive that DeathCrumbz was built on.
+            </p>
+        </div>
+    </div>
+
+    <section class="divisions" id="divisions">
+        <h2>⚔️ Our Divisions</h2>
+        <p>Four divisions, one enterprise. Explore each one below to see what they're building.</p>
+
+        <div class="division-grid">
+
+            <a class="division-card" data-nav="dct" href="#dct">
+                <img class="division-icon-sm" src="assets/icon-dct.png" alt="DCT - DeathTech">
+                <div class="div-sub">Division 01</div>
+                <h3>DCT</h3>
+                <p class="desc">DeathTech — computer repair, troubleshooting, and technical solutions.</p>
+                <span class="explore">Explore DCT →</span>
+            </a>
+
+            <a class="division-card" data-nav="dcd" href="#dcd">
+                <img class="division-icon-sm" src="assets/icon-dcd.png" alt="DCD - DeathCrumbz Deliveries">
+                <div class="div-sub">Division 02</div>
+                <h3>DCD</h3>
+                <p class="desc">DeathCrumbz Deliveries — fast, reliable delivery and logistics.</p>
+                <span class="explore">Explore DCD →</span>
+            </a>
+
+            <a class="division-card" data-nav="dck" href="#dck">
+                <img class="division-icon-sm" src="assets/icon-dck.jpg" alt="DCK - DeathCrumbz Kitchen">
+                <div class="div-sub">Division 03</div>
+                <h3>DCK</h3>
+                <p class="desc">DeathCrumbz Kitchen — home-cooked meals, catering, and culinary creations.</p>
+                <span class="explore">Explore DCK →</span>
+            </a>
+
+            <a class="division-card" data-nav="dcs" href="#dcs">
+                <img class="division-icon-sm" src="assets/icon-dcs.png" alt="DCS - DeathCrumbz Studio">
+                <div class="div-sub">Division 04</div>
+                <h3>DCS</h3>
+                <p class="desc">DeathCrumbz Studio — recording, mixing, mastering, and music production.</p>
+                <span class="explore">Explore DCS →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact-home">
+        <h2>Let's Build Something</h2>
+        <p>Have a project, idea, or question for DeathCrumbz Enterprise?</p>
+        <p>Reach out and let's talk about how we can help.</p>
+        <p class="contact-details">DeathCrumbzEnterprise@gmail.com &nbsp;•&nbsp; (509) 437-0629</p>
+        <div class="contact-methods">
+            <a class="button" href="mailto:DeathCrumbzEnterprise@gmail.com">📧 Email Us</a>
+            <a class="button blue" href="tel:+15094370629">📞 Call Us</a>
+        </div>
+    </section>
+
+    <section class="contact" id="meet-deathcrumb">
+        <h2>Meet DeathCrumb</h2>
+        <p>
+            The man, the myth, the legend. Get an insight into the owner of
+            DeathCrumbz Enterprise and learn what he's got in store for the
+            future here.
+        </p>
+
+        <button type="button" class="button" id="founder-toggle-btn" aria-expanded="false" aria-controls="founder-bio" onclick="toggleFounderBio()">Meet Zeffrium</button>
+
+        <div class="founder-bio" id="founder-bio">
+            <div class="founder-bio-inner">
+                <p>
+                    I am Zeffrium, founder of DeathTech. I currently serve as sole
+                    proprietor and perform all service work within my technical
+                    capabilities. I am enrolled at the University of Phoenix and
+                    will complete my first degree in Information Technology in
+                    December 2026.
+                </p>
+                <p>
+                    DeathTech is being established as a provider of affordable,
+                    reliable computing and technology support services for
+                    residential and small-business clients. Core offerings include
+                    password recovery and account security assistance, data backup
+                    and recovery solutions, printer and peripheral configuration,
+                    home and small-office network design and troubleshooting, and
+                    custom personal-computer builds. The initial focus is on serving
+                    the local community with transparent, accessible pricing.
+                    Subsequent phases will expand service coverage to additional
+                    counties and, ultimately, statewide operations.
+                </p>
+                <p>
+                    Beyond technical service delivery, DeathTech is structured to
+                    create employment opportunities for individuals who have
+                    encountered barriers in conventional hiring processes, including
+                    those who have faced difficulty securing positions with major
+                    gig-economy platforms. Drawing from direct experience with
+                    personal adversity and the value of second chances, the company
+                    will implement fair, skills-based evaluation and structured
+                    training pathways. The objective is to provide stable,
+                    skill-building roles that enable participants to demonstrate
+                    reliability and professional growth.
+                </p>
+                <p>
+                    This dual mission—delivering practical technology solutions at
+                    accessible price points while expanding employment access—forms
+                    the foundation of DeathTech's first operational division.
+                    Additional enterprise initiatives will follow once this division
+                    achieves sustainable integration and demonstrated community
+                    impact.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">DeathCrumbz Enterprise</div>
+        <p>Building • Creating • Elevating</p>
+        <div class="footer-links">
+            <a data-nav="dct" href="#dct">DeathTech</a>
+            <a data-nav="dcd" href="#dcd">DCD Deliveries</a>
+            <a data-nav="dck" href="#dck">DCK Kitchen</a>
+            <a data-nav="dcs" href="#dcs">DCS Studio</a>
+        </div>
+        <p>© 2026 DeathCrumbz Enterprise. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+
+<!-- ============================================================
+     PAGE: DCK (DeathCrumbz Kitchen)
+============================================================ -->
+<div class="page" id="page-dck">
+
+    <main tabindex="-1">
+
+    <section class="hero">
+        <div class="hero-container">
+            <img class="hero-logo small" src="assets/hero-dck.jpg" alt="DCK - DeathCrumbz Kitchen">
+            <div class="hero-text">
+                <h1>DeathCrumbz Kitchen</h1>
+                <p>Cooked. Crafted. Served.</p>
+                <p class="est">DCK — Division 03</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="card">
+            <h2>About DCK</h2>
+            <p>
+                DeathCrumbz Kitchen brings home-cooked meals, catering, and
+                custom culinary creations to the table — made with the same
+                care and craftsmanship found across every DeathCrumbz division.
+            </p>
+            <p>
+                Whether it's a home meal, a small event, or a custom order, DCK
+                is built around fresh ingredients, honest cooking, and food made
+                to be shared.
+            </p>
+        </div>
+    </div>
+
+    <section class="services">
+        <h2>🍽️ What We Do</h2>
+        <p>Kitchen services built around fresh, honest cooking.</p>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">🍳</div>
+                <h3>Home-Cooked Meals</h3>
+                <p>Fresh, made-to-order meals prepared with care.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎉</div>
+                <h3>Catering</h3>
+                <p>Catering for small gatherings, events, and get-togethers.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📝</div>
+                <h3>Custom Orders</h3>
+                <p>Custom menus and dishes built around what you're craving.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🥘</div>
+                <h3>Meal Prep</h3>
+                <p>Batch-cooked meals to keep your week easy and well-fed.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact-dck">
+        <h2>Get In Touch With DCK</h2>
+        <p>Have a meal, event, or catering request in mind?</p>
+        <p>Reach out to DeathCrumbz Kitchen and let's talk about it.</p>
+        <p class="contact-details">DeathCrumbzEnterprise@gmail.com &nbsp;•&nbsp; (509) 437-0629</p>
+        <div class="contact-methods">
+            <a class="button" href="mailto:DeathCrumbzEnterprise@gmail.com">📧 Email Us</a>
+            <a class="button blue" href="tel:+15094370629">📞 Call Us</a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">DeathCrumbz Kitchen</div>
+        <p>A DeathCrumbz Enterprise Division</p>
+        <div class="footer-links">
+            <a data-nav="home" href="#home">Enterprise Home</a>
+            <a data-nav="dct" href="#dct">DeathTech</a>
+            <a data-nav="dcd" href="#dcd">DCD Deliveries</a>
+            <a data-nav="dcs" href="#dcs">DCS Studio</a>
+        </div>
+        <p>© 2026 DeathCrumbz Enterprise. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+
+<!-- ============================================================
+     PAGE: DCS (DeathCrumbz Studio)
+============================================================ -->
+<div class="page" id="page-dcs">
+
+    <main tabindex="-1">
+
+    <section class="hero blue-accent">
+        <div class="hero-container">
+            <img class="hero-logo small" src="assets/hero-dcs.png" alt="DCS - DeathCrumbz Studio">
+            <div class="hero-text">
+                <h1>DeathCrumbz Studio</h1>
+                <p>Professional Recording • Music Production • Gaming • Creative Technology</p>
+                <p class="est">DCS — Division 04</p>
+                <br>
+                <a class="button blue" href="https://soundcloud.com/deathcrumbzeffrium" target="_blank" rel="noopener noreferrer">🎧 Listen On SoundCloud</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="card blue-accent">
+            <h2>About DeathCrumbz Studio</h2>
+            <p>
+                Welcome to DeathCrumbz Studio, the creative sound division of DeathCrumbz Enterprise.
+                Our studio combines music, technology, gaming, and creativity into one creative environment.
+            </p>
+            <p>
+                Whether you're recording your first single, producing an album, creating a soundtrack
+                for a game, developing content, or turning an idea into reality, DeathCrumbz Studio
+                is built to give creators the tools and environment needed to bring their vision to life.
+            </p>
+            <p><strong>Building. Creating. Elevating.</strong></p>
+        </div>
+
+        <div class="card blue-accent">
+            <h2>Find Your Passion</h2>
+            <p>
+                With access to sounds, samples, instruments, recording equipment, production software,
+                and creative technology, artists and creators can discover the inspiration needed
+                to create something unforgettable.
+            </p>
+            <a class="button blue" href="https://www.youtube.com/watch?v=ZEIdtULenhY&list=PL7yiT7enhpCwDRd8K54gnnbyD0GHDZjqp" target="_blank" rel="noopener noreferrer">
+                🎵 Journey Through The Years
+            </a>
+        </div>
+    </div>
+
+    <section class="services">
+        <h2>🎙️ Our Services</h2>
+        <p>Professional audio production for artists, musicians, podcasters, businesses, gamers, and creators.</p>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">🎤</div>
+                <h3>Recording</h3>
+                <p>Record vocals and instruments with professional-quality equipment and an environment designed for creativity.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎚️</div>
+                <h3>Mixing</h3>
+                <p>Create balanced, powerful, polished mixes that bring your music to life.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💿</div>
+                <h3>Mastering</h3>
+                <p>Prepare finished music for Spotify, Apple Music, YouTube, gaming platforms, and distribution.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🥁</div>
+                <h3>Beat Production</h3>
+                <p>Custom instrumentals and production designed around your sound, style, and creative vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="soundcloud-container">
+        <h2 class="soundcloud-title">🎧 DeathCrumbz SoundLab</h2>
+        <iframe
+            height="300"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/deathcrumbzeffrium&color=%2300ff66">
+        </iframe>
+    </div>
+
+    <section class="contact" id="contact-dcs">
+        <h2>Let's Create Something</h2>
+        <p>Have a song, game, project, or creative idea?</p>
+        <p>DeathCrumbz Studio is here to help turn your vision into something real.</p>
+        <a class="button blue" href="https://soundcloud.com/deathcrumbzeffrium" target="_blank" rel="noopener noreferrer">🎧 Explore DeathCrumbz</a>
+        <p class="contact-details">DeathCrumbzEnterprise@gmail.com &nbsp;•&nbsp; (509) 437-0629</p>
+        <div class="contact-methods">
+            <a class="button" href="mailto:DeathCrumbzEnterprise@gmail.com">📧 Email Us</a>
+            <a class="button blue" href="tel:+15094370629">📞 Call Us</a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">DeathCrumbz Studio</div>
+        <p>A DeathCrumbz Enterprise Division</p>
+        <div class="footer-links">
+            <a data-nav="home" href="#home">Enterprise Home</a>
+            <a data-nav="dck" href="#dck">DCK Kitchen</a>
+            <a data-nav="dct" href="#dct">DeathTech</a>
+            <a data-nav="dcd" href="#dcd">DCD Deliveries</a>
+        </div>
+        <p>© 2026 DeathCrumbz Studio. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+
+<!-- ============================================================
+     PAGE: DCT (DeathTech)
+============================================================ -->
+<div class="page" id="page-dct">
+
+    <main tabindex="-1">
+
+    <section class="hero">
+        <div class="hero-container">
+            <img class="hero-logo small" src="assets/hero-dct.png" alt="DCT - DeathTech">
+            <div class="hero-text">
+                <h1>DeathTech</h1>
+                <p>Repair. Support. Solutions.</p>
+                <p class="est">DCT — Division 01</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="card">
+            <h2>About DeathTech</h2>
+            <p>
+                DeathTech handles computer repair, technology support, and technical
+                solutions — troubleshooting, upgrades, networking, and getting your
+                systems running the way they should.
+            </p>
+            <p>
+                From a slow computer to a full network setup, DeathTech applies the
+                same reliability and care found across every DeathCrumbz division.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Service Area</h2>
+            <p>Proudly serving:</p>
+            <ul class="area-list">
+                <li>Spokane Valley</li>
+                <li>Spokane</li>
+                <li>Downtown Spokane</li>
+                <li>Liberty Lake</li>
+                <li>Other Local Areas</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Pricing</h2>
+            <div class="pricing-table">
+                <div class="pricing-row">
+                    <span class="pricing-name">Basic PC Hardware Dust Removal / Cleaning
+                        <br><span class="pricing-badge">Flat Rate • Same-Day Turnaround</span>
+                    </span>
+                    <span class="pricing-value">$50</span>
+                </div>
+                <div class="pricing-row">
+                    <span class="pricing-name">Computer Diagnosis (Troubleshooting)</span>
+                    <span class="pricing-value">$50</span>
+                </div>
+                <div class="pricing-row">
+                    <span class="pricing-name">Hardware Upgrades</span>
+                    <span class="pricing-value">$50</span>
+                </div>
+                <div class="pricing-row">
+                    <span class="pricing-name">Networking &amp; Administration</span>
+                    <span class="pricing-value contact">Contact DCE For Pricing</span>
+                </div>
+                <div class="pricing-row">
+                    <span class="pricing-name">Remote System Tech Support</span>
+                    <span class="pricing-value contact">Contact DCE For Pricing</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎥 See Our Work</h2>
+            <p>A quick look at our PC hardware cleaning process in action.</p>
+            <video controls preload="metadata" style="width:100%;border-radius:16px;border:1px solid rgba(0,255,102,.3);box-shadow:0 0 25px rgba(0,255,102,.15);display:block;">
+                <source src="assets/cleaning-demo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="card" id="quote-form-card">
+            <h2>Request A Quote</h2>
+            <p>Tell us what's going on and we'll get back to you with pricing and next steps.</p>
+            <form class="quote-form" id="dct-quote-form">
+                <div class="form-row-2">
+                    <div>
+                        <label for="qf-name">Name</label>
+                        <input type="text" id="qf-name" name="name" autocomplete="name" required>
+                    </div>
+                    <div>
+                        <label for="qf-contact">Email or Phone</label>
+                        <input type="text" id="qf-contact" name="contact" autocomplete="on" required>
+                    </div>
+                </div>
+                <div>
+                    <label for="qf-service">Service Needed</label>
+                    <select id="qf-service" name="service">
+                        <option>Basic PC Hardware Dust Removal / Cleaning</option>
+                        <option>Computer Diagnosis (Troubleshooting)</option>
+                        <option>Hardware Upgrades</option>
+                        <option>Networking &amp; Administration</option>
+                        <option>Remote System Tech Support</option>
+                        <option>Not Sure / Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="qf-details">Details</label>
+                    <textarea id="qf-details" name="details" placeholder="Describe the issue or what you need..." required></textarea>
+                </div>
+                <p class="form-note">Submitting opens your email app with this info pre-filled, addressed to DeathCrumbzEnterprise@gmail.com.</p>
+                <button type="submit" class="button">📧 Send Quote Request</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="services">
+        <h2>💻 What We Do</h2>
+        <p>Practical tech solutions for everyday problems and bigger projects alike.</p>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">🖥️</div>
+                <h3>Computer Repair</h3>
+                <p>Diagnosing and fixing hardware and software issues to get your machine running again.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Troubleshooting &amp; Upgrades</h3>
+                <p>Tracking down the root cause of issues and upgrading systems for better performance.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Networking Setup</h3>
+                <p>Setting up and securing home and small business networks.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛟</div>
+                <h3>Tech Support</h3>
+                <p>Ongoing support and guidance to keep your technology working for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact-dct">
+        <h2>Get Tech Support</h2>
+        <p>Dealing with a tech issue or planning a setup?</p>
+        <p>Reach out to DeathTech and let's get it sorted.</p>
+        <p class="contact-details">DeathCrumbzEnterprise@gmail.com &nbsp;•&nbsp; (509) 437-0629</p>
+        <div class="contact-methods">
+            <a class="button" href="mailto:DeathCrumbzEnterprise@gmail.com">📧 Email Us</a>
+            <a class="button blue" href="tel:+15094370629">📞 Call Us</a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">DeathTech</div>
+        <p>A DeathCrumbz Enterprise Division</p>
+        <div class="footer-links">
+            <a data-nav="home" href="#home">Enterprise Home</a>
+            <a data-nav="dck" href="#dck">DCK Kitchen</a>
+            <a data-nav="dcs" href="#dcs">DCS Studio</a>
+            <a data-nav="dcd" href="#dcd">DCD Deliveries</a>
+        </div>
+        <p>© 2026 DeathCrumbz Enterprise. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+
+<!-- ============================================================
+     PAGE: DCD (DeathCrumbz Deliveries)
+============================================================ -->
+<div class="page" id="page-dcd">
+
+    <main tabindex="-1">
+
+    <section class="hero">
+        <div class="hero-container">
+            <img class="hero-logo small" src="assets/hero-dcd.png" alt="DCD - DeathCrumbz Deliveries">
+            <div class="hero-text">
+                <h1>DeathCrumbz Deliveries</h1>
+                <p>Fast. Reliable. On Time.</p>
+                <p class="est">DCD — Division 02</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="card">
+            <h2>About DCD</h2>
+            <p>
+                DeathCrumbz Deliveries handles pickup, delivery, and logistics —
+                getting packages, orders, and items where they need to go, on time
+                and with care.
+            </p>
+            <p>
+                From local runs to scheduled routes, DCD brings the same reliability
+                and attention to detail found across every DeathCrumbz division.
+            </p>
+        </div>
+    </div>
+
+    <section class="services">
+        <h2>📦 What We Do</h2>
+        <p>Delivery and logistics services built around speed and reliability.</p>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Package Delivery</h3>
+                <p>Prompt pickup and delivery for packages, orders, and parcels.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🗺️</div>
+                <h3>Local Routes</h3>
+                <p>Scheduled and on-demand local delivery routes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⏱️</div>
+                <h3>On-Time Service</h3>
+                <p>Reliable timing you can count on, every drop-off.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <h3>Careful Handling</h3>
+                <p>Every delivery treated with the care it deserves, start to finish.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact-dcd">
+        <h2>Schedule A Delivery</h2>
+        <p>Need something picked up or delivered?</p>
+        <p>Reach out to DeathCrumbz Deliveries and let's get it moving.</p>
+        <p class="contact-details">DeathCrumbzEnterprise@gmail.com &nbsp;•&nbsp; (509) 437-0629</p>
+        <div class="contact-methods">
+            <a class="button" href="mailto:DeathCrumbzEnterprise@gmail.com">📧 Email Us</a>
+            <a class="button blue" href="tel:+15094370629">📞 Call Us</a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">DeathCrumbz Deliveries</div>
+        <p>A DeathCrumbz Enterprise Division</p>
+        <div class="footer-links">
+            <a data-nav="home" href="#home">Enterprise Home</a>
+            <a data-nav="dck" href="#dck">DCK Kitchen</a>
+            <a data-nav="dcs" href="#dcs">DCS Studio</a>
+            <a data-nav="dct" href="#dct">DeathTech</a>
+        </div>
+        <p>© 2026 DeathCrumbz Enterprise. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+
+<script>
+// Simple hash-based router so nav links behave like separate pages,
+// while everything lives in this one file.
+function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function closeNavMenu() {
+    var nav = document.querySelector('nav');
+    var btn = document.getElementById('nav-toggle');
+    if (nav) nav.classList.remove('menu-open');
+    if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open menu');
+    }
+}
+
+function markMain(pageEl) {
+    document.querySelectorAll('main').forEach(function (m) {
+        if (m.id === 'main-content') m.removeAttribute('id');
+    });
+    var mainEl = pageEl ? pageEl.querySelector('main') : null;
+    if (mainEl) mainEl.id = 'main-content';
+}
+
+function showPage(id, navHighlight) {
+    var highlight = (typeof navHighlight === 'string') ? navHighlight : id;
+    if (id === 'contact') id = 'home';
+
+    var pages = document.querySelectorAll('.page');
+    pages.forEach(function (p) { p.classList.remove('active'); });
+
+    var target = document.getElementById('page-' + id) || document.getElementById('page-home');
+    target.classList.add('active');
+    markMain(target);
+
+    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.remove('active'); });
+    document.querySelectorAll('nav .links [data-nav="' + highlight + '"]').forEach(function (a) {
+        a.classList.add('active');
+    });
+
+    closeNavMenu();
+    window.scrollTo(0, 0);
+}
+
+function route() {
+    var hash = window.location.hash.replace('#', '') || 'home';
+    var known = ['home', 'dct', 'dcd', 'dck', 'dcs'];
+    var scrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+
+    if (hash === 'contact') {
+        showPage('home', 'contact');
+        setTimeout(function () {
+            var el = document.getElementById('contact-home');
+            if (el) el.scrollIntoView({ behavior: scrollBehavior });
+        }, 50);
+        return;
+    }
+
+    if (hash === 'divisions') {
+        showPage('home', 'home');
+        setTimeout(function () {
+            var el = document.getElementById('divisions');
+            if (el) el.scrollIntoView({ behavior: scrollBehavior });
+        }, 50);
+        return;
+    }
+
+    showPage(known.indexOf(hash) !== -1 ? hash : 'home');
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', route);
+
+(function () {
+    var btn = document.getElementById('nav-toggle');
+    var nav = document.querySelector('nav');
+    if (!btn || !nav) return;
+
+    btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('menu-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+
+    document.querySelectorAll('nav .links a, nav a.logo').forEach(function (a) {
+        a.addEventListener('click', closeNavMenu);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeNavMenu();
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 700) closeNavMenu();
+    });
+})();
+
+// DCT Quote Request Form — builds a mailto: link from the form fields
+// and hands off to the user's email app (no backend/server needed).
+(function () {
+    var form = document.getElementById('dct-quote-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById('qf-name').value.trim();
+        var contact = document.getElementById('qf-contact').value.trim();
+        var service = document.getElementById('qf-service').value;
+        var details = document.getElementById('qf-details').value.trim();
+
+        var subject = 'Quote Request: ' + service;
+        var body =
+            'Name: ' + name + '\n' +
+            'Email/Phone: ' + contact + '\n' +
+            'Service: ' + service + '\n\n' +
+            'Details:\n' + details;
+
+        var mailto = 'mailto:DeathCrumbzEnterprise@gmail.com'
+            + '?subject=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(body);
+
+        window.location.href = mailto;
+    });
+})();
+
+function toggleFounderBio() {
+    var bio = document.getElementById('founder-bio');
+    var btn = document.getElementById('founder-toggle-btn');
+    var isOpen = bio.classList.toggle('open');
+    btn.textContent = isOpen ? 'Close' : 'Meet Zeffrium';
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+</script>
+
+
+</body>
+</html>
