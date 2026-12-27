@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Struggle Lyfe — Play in Browser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Struggle Lyfe — a top-down open-world crime life sim from DCS Studio. Play in your browser.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div class="hud">
+    <div class="row" id="top"></div>
+    <div class="bars" id="bars"></div>
+    <div class="shiftbar" id="shiftbar" style="display:none"></div>
+    <div class="drughud" id="drughud" style="display:none"></div>
+  </div>
+
+  <div class="sidebtns">
+    <button id="sb">Stats (C)</button>
+    <button id="pb">People (P)</button>
+    <button id="phb">Phone (T)</button>
+    <button id="bgb">Bag (I)</button>
+    <button id="mapb">Map (M)</button>
+    <button id="sv">Save</button>
+    <button id="pauseb">Pause (Esc)</button>
+  </div>
+
+  <div id="log"></div>
+  <button id="prompt"></button>
+  <div id="banner"></div>
+
+  <div id="touch">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <div class="tbtns">
+      <button data-touch="use">USE</button>
+      <button data-touch="fire">FIRE</button>
+      <button data-touch="jump">JUMP</button>
+      <button data-touch="phone">PHONE</button>
+      <button data-touch="bag">BAG</button>
+      <button data-touch="map">MAP</button>
+      <button data-touch="pause">PAUSE</button>
+    </div>
+  </div>
+
+  <div class="ov" id="menu">
+    <div class="box">
+      <h2 id="mt"></h2>
+      <small id="ms"></small>
+      <div class="list" id="ml"></div>
+      <button id="mx">Leave</button>
+    </div>
+  </div>
+
+  <div class="ov" id="slots" style="display:flex">
+    <div class="box title-box">
+      <img class="title-emblem" src="icon.png" alt="Struggle Lyfe">
+      <h2>STRUGGLE LYFE</h2>
+      <small>DCS Studio · Play in browser · Choose a save slot</small>
+      <div class="list" id="sl" style="grid-template-columns:1fr"></div>
+      <a class="backlink" href="../">Back to DeathCrumbz Enterprise</a>
+    </div>
+  </div>
+
+  <div class="ov" id="pick">
+    <div class="box title-box">
+      <img class="title-emblem" src="icon.png" alt="Struggle Lyfe">
+      <h2>STRUGGLE LYFE</h2>
+      <small>Pick your character. WASD / arrows or stick to move. E interact · T phone · I bag · G use product · M map · C stats · P people · Esc pause. Cars: ↑ gas, ↓ brake, ← → steer. Mouse aim and fire.</small>
+      <div class="list" id="chs"></div>
+      <a class="backlink" href="../">Back to DeathCrumbz Enterprise</a>
+    </div>
+  </div>
+
+  <div class="ov" id="pause">
+    <div class="box title-box">
+      <h2>PAUSED</h2>
+      <small>Autosaved. The city waits.</small>
+      <div class="list" style="grid-template-columns:1fr">
+        <button id="resume"><b>Resume</b></button>
+        <button id="savepause"><b>Save slot</b></button>
+        <button id="pantsbtn"><b>Debug: pants accident (F9)</b><small>Trigger the iconic cleanup loop</small></button>
+      </div>
+      <a class="backlink" href="../">Back to DeathCrumbz Enterprise</a>
+    </div>
+  </div>
+
+  <div class="ov" id="end">
+    <div class="box" style="text-align:center">
+      <h2 id="et"></h2>
+      <p id="em"></p>
+      <button onclick="location.reload()">Play again</button>
+      <div><a class="backlink" href="../">Back to DeathCrumbz Enterprise</a></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bank.js"></script>
+  <script src="js/jobs.js"></script>
+  <script src="js/drugs.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

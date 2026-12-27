@@ -388,6 +388,80 @@ nav.menu-open .nav-toggle span:nth-child(3) {
 .division-card p.desc { color: #bbb; line-height: 1.6; font-size: 15px; margin-bottom: 18px; }
 .division-card .explore { color: var(--blue); font-weight: 700; font-size: 14px; }
 
+/* STRUGGLE LYFE PLAY CARD */
+
+.play-feature {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 70px;
+}
+
+.play-card {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    background: rgba(5,5,10,.88);
+    border: 1px solid rgba(0,255,102,.35);
+    border-radius: 20px;
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 0 28px rgba(0,255,102,.14);
+    transition: .3s;
+}
+
+.play-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+    box-shadow: 0 0 36px rgba(0,255,102,.28);
+}
+
+.play-card img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid rgba(0,255,102,.4);
+    box-shadow: 0 0 18px rgba(0,255,102,.25);
+}
+
+.play-card .play-kicker {
+    color: #8fe6b0;
+    font-family: "Rajdhani", Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.play-card h2 {
+    color: var(--green);
+    font-size: 34px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 12px rgba(0,255,102,.4);
+}
+
+.play-card p { color: #ccc; line-height: 1.65; font-size: 16px; }
+
+.play-card .play-go {
+    display: inline-block;
+    padding: 14px 26px;
+    background: linear-gradient(90deg, var(--green), #7cffb1);
+    color: #000;
+    border-radius: 50px;
+    font-family: "Rajdhani", Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 0 18px rgba(0,255,102,.28);
+}
+
+@media (max-width: 760px) {
+    .play-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .play-card img { width: 128px; height: 128px; }
+}
+
 
 /* SERVICES */
 
@@ -816,6 +890,18 @@ footer .footer-links a:hover { color: var(--green); }
         </div>
     </section>
 
+    <section class="play-feature" id="struggle-lyfe">
+        <a class="play-card" href="./strugglelyfe/">
+            <img src="strugglelyfe/icon.png" alt="Struggle Lyfe">
+            <div>
+                <div class="play-kicker">DCS Studio · Browser game</div>
+                <h2>Struggle Lyfe — Play in Browser</h2>
+                <p>Top-down open-world crime life sim. Work jobs, hit the bank, run the three gang maps, and try to make Kingpin — no download required.</p>
+            </div>
+            <span class="play-go">Play now →</span>
+        </a>
+    </section>
+
     <section class="contact" id="contact-home">
         <h2>Let's Build Something</h2>
         <p>Have a project, idea, or question for DeathCrumbz Enterprise?</p>
@@ -1023,6 +1109,16 @@ footer .footer-links a:hover { color: var(--green); }
             </p>
             <p><strong>Building. Creating. Elevating.</strong></p>
         </div>
+
+        <a class="play-card" href="./strugglelyfe/" style="margin: 0 0 40px;">
+            <img src="strugglelyfe/icon.png" alt="Struggle Lyfe">
+            <div>
+                <div class="play-kicker">DCS Studio game</div>
+                <h2>Struggle Lyfe — Play in Browser</h2>
+                <p>Our studio life-sim: gang maps, enterable interiors, banking, playable jobs, and the streets of Viper Valley, Kings Row, and Ghost Harbor.</p>
+            </div>
+            <span class="play-go">Play now →</span>
+        </a>
 
         <div class="card blue-accent">
             <h2>Find Your Passion</h2>
